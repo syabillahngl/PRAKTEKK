@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Perpustakaan Digital</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f5f5f5;
+    }
+
+    header {
+      background: #333;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+
+    nav a {
+      color: white;
+      margin: 10px;
+      text-decoration: none;
+    }
+
+    .koleksi {
+      padding: 20px;
+    }
+
+    .cards {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      flex: 1;
+      text-align: center;
+      border-radius: 8px;
+      min-width: 150px;
+    }
+
+    .form-section {
+      padding: 20px;
+    }
+
+    form {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      max-width: 400px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 8px;
+      margin: 8px 0;
+    }
+
+    button {
+      background: #333;
+      color: white;
+      padding: 10px;
+      border: none;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    button:hover {
+      background: #555;
+    }
+
+    footer {
+      text-align: center;
+      padding: 10px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>Perpustakaan Digital</h1>
+    <p>Akses Ilmu Pengetahuan di Mana Saja</p>
+    <nav>
+      <a href="#">Beranda</a>
+      <a href="#">Koleksi Buku</a>
+      <a href="#">Peminjaman</a>
+    </nav>
+  </header>
+
+  <section class="koleksi">
+    <h2>Koleksi Terpopuler</h2>
+    <div class="cards">
+      <div class="card">Buku Teknologi</div>
+      <div class="card">Buku Sains</div>
+      <div class="card">Buku Fiksi</div>
+    </div>
+  </section>
+
+  <section class="form-section">
+    <h2>Form Peminjaman Buku</h2>
+
+    <form id="formPinjam">
+      <label>Nama Lengkap:</label>
+      <input type="text" required>
+
+      <label>Email:</label>
+      <input type="email" required>
+
+      <label>Nomor Telepon (Minimal 10 Angka):</label>
+      <input type="text" id="telepon" required>
+
+      <label>Kategori Buku:</label>
+      <select required>
+        <option value="">-- Pilih Kategori --</option>
+        <option value="teknologi">Teknologi</option>
+        <option value="sains">Sains</option>
+        <option value="fiksi">Fiksi</option>
+      </select>
+
+      <label>Durasi Pinjam (Hari):</label><br>
+      <label><input type="radio" name="durasi" value="3"> 3 Hari</label>
+      <label><input type="radio" name="durasi" value="7"> 7 Hari</label>
+
+      <br><br>
+      <button type="submit">Kirim Peminjaman</button>
+    </form>
+  </section>
+
+  <footer>
+    <p>© 2026 Sistem Informasi UMSU</p>
+  </footer>
+
+  <script>
+    document.getElementById("formPinjam").addEventListener("submit", function(e) {
+      const telepon = document.getElementById("telepon").value;
+
+      if (telepon.length < 10) {
+        alert("Nomor telepon minimal 10 angka!");
+        e.preventDefault();
+      } else {
+        alert("Peminjaman berhasil dikirim!");
+      }
+    });
+  </script>
+
+</body>
+</html>
